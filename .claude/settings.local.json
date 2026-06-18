@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm run *)",
+      "Bash(tee /tmp/preview.log)",
+      "Read(//tmp/**)",
+      "Bash(curl -sI http://localhost:4173/)",
+      "Bash(curl -s --compressed http://localhost:4173/ -o /tmp/ssr2.html)",
+      "Bash(iconv -f UTF-8 -t UTF-8 -c /tmp/ssr2.html)",
+      "Bash(grep -aoE '.{0,80}nm-lang.{0,400}' dist/client/assets/routes-C9AwzsY4.js)",
+      "Bash(grep -aoE 'initReactI18next.{0,60}' dist/server/assets/routes-_wx6he-U.js)",
+      "Bash(grep -aoE '.{0,40}isInitialized.{0,80}' dist/server/assets/routes-_wx6he-U.js)",
+      "Bash(curl -s -X POST http://localhost:4173/__nonexistent_shutdown)",
+      "Bash(powershell.exe -Command 'Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -like '\\\\''*vite preview*'\\\\'' } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force }')",
+      "Bash(powershell.exe -Command 'Get-NetTCPConnection -LocalPort 4173 -State Listen -ErrorAction SilentlyContinue | ForEach-Object { Stop-Process -Id $_.OwningProcess -Force -ErrorAction SilentlyContinue }')",
+      "PowerShell(Get-NetTCPConnection -LocalPort 4173 -State Listen -ErrorAction SilentlyContinue | ForEach-Object { try { Stop-Process -Id $_.OwningProcess -Force -ErrorAction Stop } catch {} }; \"done\")",
+      "Bash(break)",
+      "Bash(curl -s --compressed http://localhost:4173/ -o /tmp/home.html)",
+      "Bash(powershell.exe -Command 'Get-NetTCPConnection -LocalPort 4173 -State Listen -ErrorAction SilentlyContinue | ForEach-Object { try { Stop-Process -Id $_.OwningProcess -Force -ErrorAction Stop } catch {} }')"
+    ]
+  }
+}

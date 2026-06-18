@@ -1,0 +1,121 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Brand semantic tokens */
+  --color-forest: var(--forest);
+  --color-sage: var(--sage);
+  --color-clay: var(--clay);
+  --color-bone: var(--bone);
+  --color-charcoal: var(--charcoal);
+
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Inter Tight", system-ui, sans-serif;
+}
+
+:root {
+  --radius: 0.5rem;
+
+  /* Brand palette in oklch */
+  --forest: oklch(0.32 0.05 150);     /* #1F3A2D */
+  --sage: oklch(0.55 0.04 140);       /* #6E8166 */
+  --clay: oklch(0.55 0.13 50);        /* #A8662F */
+  --bone: oklch(0.965 0.015 85);      /* #F7F4EC */
+  --charcoal: oklch(0.17 0.01 140);   /* #161A15 */
+  --snow: oklch(1 0 0);
+
+  --background: var(--bone);
+  --foreground: var(--charcoal);
+  --card: var(--snow);
+  --card-foreground: var(--charcoal);
+  --popover: var(--snow);
+  --popover-foreground: var(--charcoal);
+  --primary: var(--forest);
+  --primary-foreground: var(--bone);
+  --secondary: var(--sage);
+  --secondary-foreground: var(--bone);
+  --muted: oklch(0.93 0.012 90);
+  --muted-foreground: oklch(0.42 0.02 140);
+  --accent: var(--clay);
+  --accent-foreground: var(--snow);
+  --destructive: oklch(0.55 0.2 25);
+  --destructive-foreground: var(--snow);
+  --border: oklch(0.88 0.015 100);
+  --input: oklch(0.88 0.015 100);
+  --ring: var(--forest);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01", "cv11";
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: -0.02em;
+  }
+  ::selection {
+    background: var(--forest);
+    color: var(--bone);
+  }
+  :focus-visible {
+    outline: 2px solid var(--clay);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+}
+
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+@utility topo-mask {
+  mask-image: radial-gradient(ellipse at center, black 40%, transparent 80%);
+  -webkit-mask-image: radial-gradient(ellipse at center, black 40%, transparent 80%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
